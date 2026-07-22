@@ -47,7 +47,7 @@
     if (!state.baseline) state.baseline = root.DecisionStore.getBaseline();
     var app = document.getElementById('app');
     app.innerHTML = [
-      '<header class="app-header"><div class="brand-block"><a class="brand" href="index.html"><span class="brand-mark">决</span><span><strong>', h(data.meta.title), '</strong><small>离线修改包合并中心</small></span></a></div><nav class="top-nav"><a href="index.html">总网</a><a class="active" href="index.html#page=merge">合并中心</a><a href="编辑与合并手册.html">编辑手册</a></nav><div class="version-pill">应用 v3.0 · 基准 ', h((state.baseline.meta || {}).projectVersion || 'v001'), '</div></header>',
+      '<header class="app-header"><div class="brand-block"><a class="brand" href="index.html"><span class="brand-mark">决</span><span><strong>', h(data.meta.title), '</strong><small>离线修改包合并中心</small></span></a></div><nav class="top-nav"><a href="index.html">总网</a><a class="active" href="index.html#page=merge">合并中心</a><a href="编辑与合并手册.html">编辑手册</a></nav><div class="version-pill">应用 v', h(data.meta.appVersion || data.meta.version), ' · 基准 ', h((state.baseline.meta || {}).projectVersion || 'v001'), '</div></header>',
       '<main class="page-shell merge-page">',
       (root.DecisionStore.getProfile().role !== 'chiefEditor' ? '<section class="merge-warning"><h2>当前不是主编角色</h2><p>离线流程规定只有主编执行基准导入与修改包合并。请点击下方按钮，将本机角色设置为主编。</p><button type="button" class="primary-button" data-editor-action="set-editor">设置编辑者与权限</button></section>' : ''),
       '<section class="detail-hero merge-hero"><div><span class="eyebrow">主电脑使用</span><h1>离线修改包合并中心</h1><p>导入统一基准版和多人修改包，自动合并不同节点或不同字段的修改；同一字段冲突时由主编选择。</p></div><div class="merge-step-pills"><span>1 导入基准</span><span>2 导入修改包</span><span>3 自动合并</span><span>4 处理冲突</span><span>5 导出新基准</span></div></section>',

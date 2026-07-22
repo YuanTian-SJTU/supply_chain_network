@@ -1,0 +1,29 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  node-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test Node schema and migration
+        run: node tests/node-schema.test.js
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/schema.js
+          node --check assets/store.js
+          node --check assets/app.js
+          node --check assets/editor.js
+          node --check assets/merge.js
+          node --check assets/manual.js
+          node --check assets/data.js
+          node --check scripts/migrate-node-schema.js

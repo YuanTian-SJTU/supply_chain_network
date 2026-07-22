@@ -2,7 +2,7 @@
   "meta": {
     "title": "基建钢铁供应链决策网",
     "scope": "基建行业 × 钢材品类 × 销售型供应链企业",
-    "appVersion": "4.0.0",
+    "appVersion": "4.1.0",
     "projectVersion": "v001",
     "projectId": "P-586d5a5c",
     "updated": "2026-07-21",
@@ -11,7 +11,7 @@
       "relation": 75,
       "choice": 1
     },
-    "version": "4.0.0"
+    "version": "4.1.0"
   },
   "stages": [
     {
@@ -139,11 +139,17 @@
   "nodes": [
     {
       "id": "N001",
-      "title": "选择重点经营区域",
-      "stageId": "S1",
-      "sceneId": "C1",
+      "name": "选择重点经营区域",
+      "type": "periodic",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S1",
+        "sceneId": "C1"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确定年度重点覆盖的基建区域及资源投入顺序。",
-      "status": "periodic",
       "tags": [
         "年度经营边界"
       ],
@@ -217,11 +223,17 @@
     },
     {
       "id": "N002",
-      "title": "选择目标客户群与客户层级",
-      "stageId": "S1",
-      "sceneId": "C2",
+      "name": "选择目标客户群与客户层级",
+      "type": "periodic",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S1",
+        "sceneId": "C2"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确定优先经营的央企、国企集团及其二三级单位。",
-      "status": "periodic",
       "tags": [
         "年度经营边界"
       ],
@@ -293,11 +305,17 @@
     },
     {
       "id": "N003",
-      "title": "确定年度项目组合原则",
-      "stageId": "S1",
-      "sceneId": "C3",
+      "name": "确定年度项目组合原则",
+      "type": "periodic",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S1",
+        "sceneId": "C3"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确定项目规模、周期、账期和风险的组合边界。",
-      "status": "periodic",
       "tags": [
         "年度经营边界"
       ],
@@ -369,11 +387,17 @@
     },
     {
       "id": "N004",
-      "title": "制定利润底线与报价原则",
-      "stageId": "S1",
-      "sceneId": "C4",
+      "name": "制定利润底线与报价原则",
+      "type": "periodic",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S1",
+        "sceneId": "C4"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "建立不同客户、项目和账期条件下的利润底线。",
-      "status": "periodic",
       "tags": [
         "年度经营边界"
       ],
@@ -446,11 +470,17 @@
     },
     {
       "id": "N005",
-      "title": "规划供应资源覆盖",
-      "stageId": "S1",
-      "sceneId": "C5",
+      "name": "规划供应资源覆盖",
+      "type": "periodic",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S1",
+        "sceneId": "C5"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确定钢厂、代理商和区域贸易资源的覆盖结构。",
-      "status": "periodic",
       "tags": [
         "年度经营边界"
       ],
@@ -522,11 +552,17 @@
     },
     {
       "id": "N006",
-      "title": "确定标准合同与履约边界",
-      "stageId": "S1",
-      "sceneId": "C6",
+      "name": "确定标准合同与履约边界",
+      "type": "periodic",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S1",
+        "sceneId": "C6"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "设定价格、交付、验收、变更和违约的标准边界。",
-      "status": "periodic",
       "tags": [
         "年度经营边界"
       ],
@@ -597,11 +633,17 @@
     },
     {
       "id": "N007",
-      "title": "确定资金投入与信用原则",
-      "stageId": "S1",
-      "sceneId": "C7",
+      "name": "确定资金投入与信用原则",
+      "type": "periodic",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S1",
+        "sceneId": "C7"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确定垫资规模、账期容忍度和客户信用占用原则。",
-      "status": "periodic",
       "tags": [
         "年度经营边界"
       ],
@@ -673,11 +715,17 @@
     },
     {
       "id": "N008",
-      "title": "设定风险偏好与止损边界",
-      "stageId": "S1",
-      "sceneId": "C8",
+      "name": "设定风险偏好与止损边界",
+      "type": "periodic",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S1",
+        "sceneId": "C8"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "明确价格、供应、履约、信用和合同风险的容忍边界。",
-      "status": "periodic",
       "tags": [
         "年度经营边界"
       ],
@@ -749,11 +797,17 @@
     },
     {
       "id": "N009",
-      "title": "判断是否参与客户年度入库",
-      "stageId": "S2",
-      "sceneId": "C2",
+      "name": "判断是否参与客户年度入库",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S2",
+        "sceneId": "C2"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "判断进入某央企或国企集团供应商库是否值得投入。",
-      "status": "normal",
       "tags": [
         "客户年度准入"
       ],
@@ -826,11 +880,17 @@
     },
     {
       "id": "N010",
-      "title": "选择准入资质与服务范围组合",
-      "stageId": "S2",
-      "sceneId": "C3",
+      "name": "选择准入资质与服务范围组合",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S2",
+        "sceneId": "C3"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确定申报主体、品类、区域和服务能力组合。",
-      "status": "normal",
       "tags": [
         "客户年度准入"
       ],
@@ -901,11 +961,17 @@
     },
     {
       "id": "N011",
-      "title": "确定年度服务承诺",
-      "stageId": "S2",
-      "sceneId": "C6",
+      "name": "确定年度服务承诺",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S2",
+        "sceneId": "C6"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "决定可承诺的供货区域、品类、响应时间和履约责任。",
-      "status": "normal",
       "tags": [
         "客户年度准入"
       ],
@@ -976,11 +1042,17 @@
     },
     {
       "id": "N012",
-      "title": "评估客户集团信用与付款模式",
-      "stageId": "S2",
-      "sceneId": "C7",
+      "name": "评估客户集团信用与付款模式",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S2",
+        "sceneId": "C7"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "评估集团及下属单位可能形成的账期和回款风险。",
-      "status": "normal",
       "tags": [
         "客户年度准入"
       ],
@@ -1051,11 +1123,17 @@
     },
     {
       "id": "N013",
-      "title": "建立客户对应的预备供应池",
-      "stageId": "S2",
-      "sceneId": "C5",
+      "name": "建立客户对应的预备供应池",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S2",
+        "sceneId": "C5"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "为客户常用品类和区域预先建立候选供应资源。",
-      "status": "normal",
       "tags": [
         "客户年度准入"
       ],
@@ -1125,11 +1203,17 @@
     },
     {
       "id": "N014",
-      "title": "判断是否接受准入协议条款",
-      "stageId": "S2",
-      "sceneId": "C8",
+      "name": "判断是否接受准入协议条款",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S2",
+        "sceneId": "C8"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "识别保证金、赔偿、账期和考核条款并决定接受方式。",
-      "status": "normal",
       "tags": [
         "客户年度准入"
       ],
@@ -1201,11 +1285,17 @@
     },
     {
       "id": "N015",
-      "title": "识别并分类项目机会",
-      "stageId": "S3",
-      "sceneId": "C2",
+      "name": "识别并分类项目机会",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S3",
+        "sceneId": "C2"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "将客户二三级单位的项目或区域招标机会转化为结构化机会。",
-      "status": "normal",
       "tags": [
         "项目机会筛选"
       ],
@@ -1276,11 +1366,17 @@
     },
     {
       "id": "N016",
-      "title": "确定机会优先级与跟踪强度",
-      "stageId": "S3",
-      "sceneId": "C1",
+      "name": "确定机会优先级与跟踪强度",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S3",
+        "sceneId": "C1"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "决定哪些机会优先投入客户、供应和投标准备资源。",
-      "status": "normal",
       "tags": [
         "项目机会筛选"
       ],
@@ -1352,11 +1448,17 @@
     },
     {
       "id": "N017",
-      "title": "判断项目需求真实性与完整性",
-      "stageId": "S3",
-      "sceneId": "C3",
+      "name": "判断项目需求真实性与完整性",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S3",
+        "sceneId": "C3"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确认项目需求、规格、数量、区域、交期和招标主体是否可信。",
-      "status": "normal",
       "tags": [
         "项目机会筛选"
       ],
@@ -1427,11 +1529,17 @@
     },
     {
       "id": "N018",
-      "title": "决定是否进入项目跟踪池",
-      "stageId": "S3",
-      "sceneId": "C3",
+      "name": "决定是否进入项目跟踪池",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S3",
+        "sceneId": "C3"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "根据机会价值和信息质量决定是否正式进入项目跟踪。",
-      "status": "normal",
       "tags": [
         "项目机会筛选"
       ],
@@ -1502,11 +1610,17 @@
     },
     {
       "id": "N019",
-      "title": "识别客户采购与评标路径",
-      "stageId": "S3",
-      "sceneId": "C2",
+      "name": "识别客户采购与评标路径",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S3",
+        "sceneId": "C2"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "识别集团、二级或三级单位的采购层级和评标偏好。",
-      "status": "normal",
       "tags": [
         "项目机会筛选"
       ],
@@ -1577,11 +1691,17 @@
     },
     {
       "id": "N020",
-      "title": "进行初步供货可行性判断",
-      "stageId": "S3",
-      "sceneId": "C5",
+      "name": "进行初步供货可行性判断",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S3",
+        "sceneId": "C5"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "判断需求品类、规格、区域和交期是否存在可行供应资源。",
-      "status": "normal",
       "tags": [
         "项目机会筛选"
       ],
@@ -1652,11 +1772,17 @@
     },
     {
       "id": "N021",
-      "title": "决定是否参与项目投标",
-      "stageId": "S4",
-      "sceneId": "C3",
+      "name": "决定是否参与项目投标",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S4",
+        "sceneId": "C3"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "综合项目价值、供货、利润、资金和风险决定是否参投。",
-      "status": "normal",
       "tags": [
         "项目参投决策"
       ],
@@ -1731,11 +1857,17 @@
     },
     {
       "id": "N022",
-      "title": "选择参投方式",
-      "stageId": "S4",
-      "sceneId": "C3",
+      "name": "选择参投方式",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S4",
+        "sceneId": "C3"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确定独立、联合、分包或限定范围参与。",
-      "status": "normal",
       "tags": [
         "项目参投决策"
       ],
@@ -1806,11 +1938,17 @@
     },
     {
       "id": "N023",
-      "title": "制定项目供应方案",
-      "stageId": "S4",
-      "sceneId": "C5",
+      "name": "制定项目供应方案",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S4",
+        "sceneId": "C5"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确定候选货源、产地、品牌、运输路径和备用方案。",
-      "status": "normal",
       "tags": [
         "项目参投决策"
       ],
@@ -1882,11 +2020,17 @@
     },
     {
       "id": "N024",
-      "title": "测算项目全成本",
-      "stageId": "S4",
-      "sceneId": "C4",
+      "name": "测算项目全成本",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S4",
+        "sceneId": "C4"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "测算采购、运费、资金、税费、履约和风险成本。",
-      "status": "normal",
       "tags": [
         "投标定价决策"
       ],
@@ -1958,11 +2102,17 @@
     },
     {
       "id": "N025",
-      "title": "评估预期利润与下行情景",
-      "stageId": "S4",
-      "sceneId": "C4",
+      "name": "评估预期利润与下行情景",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S4",
+        "sceneId": "C4"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "评估中标价格、采购波动和履约变化下的利润空间。",
-      "status": "normal",
       "tags": [
         "投标定价决策"
       ],
@@ -2034,11 +2184,17 @@
     },
     {
       "id": "N026",
-      "title": "测算资金占用与融资需求",
-      "stageId": "S4",
-      "sceneId": "C7",
+      "name": "测算资金占用与融资需求",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S4",
+        "sceneId": "C7"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "测算客户账期与供应商账期错配形成的资金峰值。",
-      "status": "normal",
       "tags": [
         "项目参投决策"
       ],
@@ -2110,11 +2266,17 @@
     },
     {
       "id": "N027",
-      "title": "评估合同与履约风险",
-      "stageId": "S4",
-      "sceneId": "C8",
+      "name": "评估合同与履约风险",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S4",
+        "sceneId": "C8"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "识别交期、质量、价格、计量、变更和违约责任风险。",
-      "status": "normal",
       "tags": [
         "项目参投决策"
       ],
@@ -2186,11 +2348,17 @@
     },
     {
       "id": "N028",
-      "title": "确定项目放弃与止损条件",
-      "stageId": "S4",
-      "sceneId": "C8",
+      "name": "确定项目放弃与止损条件",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S4",
+        "sceneId": "C8"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "在投标前明确哪些条件触发放弃、降级或重新评估。",
-      "status": "normal",
       "tags": [
         "项目参投决策"
       ],
@@ -2261,11 +2429,17 @@
     },
     {
       "id": "N029",
-      "title": "选择投标竞争策略",
-      "stageId": "S5",
-      "sceneId": "C3",
+      "name": "选择投标竞争策略",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S5",
+        "sceneId": "C3"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确定价格领先、综合方案、区域服务或资源保障策略。",
-      "status": "normal",
       "tags": [
         "投标定价决策"
       ],
@@ -2336,11 +2510,17 @@
     },
     {
       "id": "N030",
-      "title": "形成可报价区间",
-      "stageId": "S5",
-      "sceneId": "C4",
+      "name": "形成可报价区间",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S5",
+        "sceneId": "C4"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "基于全成本、利润底线、竞争和风险形成报价区间。",
-      "status": "normal",
       "tags": [
         "投标定价决策"
       ],
@@ -2411,11 +2591,17 @@
     },
     {
       "id": "N031",
-      "title": "确定最终投标报价",
-      "stageId": "S5",
-      "sceneId": "C4",
+      "name": "确定最终投标报价",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S5",
+        "sceneId": "C4"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "在中标概率与利润风险之间确定最终报价。",
-      "status": "normal",
       "tags": [
         "投标定价决策"
       ],
@@ -2489,11 +2675,17 @@
     },
     {
       "id": "N032",
-      "title": "决定是否锁定采购价格或货源",
-      "stageId": "S5",
-      "sceneId": "C5",
+      "name": "决定是否锁定采购价格或货源",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S5",
+        "sceneId": "C5"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "决定投标前是否锁价、锁量或仅保留意向。",
-      "status": "normal",
       "tags": [
         "投标定价决策"
       ],
@@ -2564,11 +2756,17 @@
     },
     {
       "id": "N033",
-      "title": "确定账期与支付条件方案",
-      "stageId": "S5",
-      "sceneId": "C7",
+      "name": "确定账期与支付条件方案",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S5",
+        "sceneId": "C7"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确定对客户提出的付款节点、账期和保证金方案。",
-      "status": "normal",
       "tags": [
         "投标定价决策"
       ],
@@ -2639,11 +2837,17 @@
     },
     {
       "id": "N034",
-      "title": "确定商务与技术偏离项",
-      "stageId": "S5",
-      "sceneId": "C6",
+      "name": "确定商务与技术偏离项",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S5",
+        "sceneId": "C6"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "识别无法直接接受的条款并形成澄清或偏离方案。",
-      "status": "normal",
       "tags": [
         "投标定价决策"
       ],
@@ -2715,11 +2919,17 @@
     },
     {
       "id": "N035",
-      "title": "决定提交、修订或撤回投标",
-      "stageId": "S5",
-      "sceneId": "C8",
+      "name": "决定提交、修订或撤回投标",
+      "type": "exception",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S5",
+        "sceneId": "C8"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "在截止前根据价格、货源和风险变化决定最终动作。",
-      "status": "exception",
       "tags": [
         "投标定价决策"
       ],
@@ -2792,11 +3002,17 @@
     },
     {
       "id": "N036",
-      "title": "评估中标结果与利润偏差",
-      "stageId": "S6",
-      "sceneId": "C4",
+      "name": "评估中标结果与利润偏差",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S6",
+        "sceneId": "C4"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "比较中标条件与投标假设，重新评估预计利润和风险。",
-      "status": "normal",
       "tags": [
         "中标与合同决策"
       ],
@@ -2867,11 +3083,17 @@
     },
     {
       "id": "N037",
-      "title": "决定是否接受中标条件",
-      "stageId": "S6",
-      "sceneId": "C3",
+      "name": "决定是否接受中标条件",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S6",
+        "sceneId": "C3"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "决定接受、协商、限定接受或放弃中标。",
-      "status": "normal",
       "tags": [
         "中标与合同决策"
       ],
@@ -2942,11 +3164,17 @@
     },
     {
       "id": "N038",
-      "title": "确定销售合同关键条款",
-      "stageId": "S6",
-      "sceneId": "C6",
+      "name": "确定销售合同关键条款",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S6",
+        "sceneId": "C6"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确定价格机制、数量、交付、验收、结算、变更和违约条款。",
-      "status": "normal",
       "tags": [
         "中标与合同决策"
       ],
@@ -3018,11 +3246,17 @@
     },
     {
       "id": "N039",
-      "title": "确定购销合同联动机制",
-      "stageId": "S6",
-      "sceneId": "C6",
+      "name": "确定购销合同联动机制",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S6",
+        "sceneId": "C6"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "让采购合同在规格、数量、交期、质量和责任上匹配销售合同。",
-      "status": "normal",
       "tags": [
         "中标与合同决策"
       ],
@@ -3093,11 +3327,17 @@
     },
     {
       "id": "N040",
-      "title": "决定采购前价格敞口管理方式",
-      "stageId": "S6",
-      "sceneId": "C8",
+      "name": "决定采购前价格敞口管理方式",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S6",
+        "sceneId": "C8"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "处理中标后尚未采购期间的钢价波动风险。",
-      "status": "normal",
       "tags": [
         "中标与合同决策"
       ],
@@ -3169,11 +3409,17 @@
     },
     {
       "id": "N041",
-      "title": "更新项目资金与信用占用计划",
-      "stageId": "S6",
-      "sceneId": "C7",
+      "name": "更新项目资金与信用占用计划",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S6",
+        "sceneId": "C7"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "根据最终合同和采购条件更新资金峰值与信用占用。",
-      "status": "normal",
       "tags": [
         "中标与合同决策"
       ],
@@ -3245,11 +3491,17 @@
     },
     {
       "id": "N042",
-      "title": "选择最终供应商",
-      "stageId": "S7",
-      "sceneId": "C5",
+      "name": "选择最终供应商",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S7",
+        "sceneId": "C5"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "在价格、交期、质量、品牌、付款条件和可靠性之间选择供应商。",
-      "status": "normal",
       "tags": [
         "采购组织决策"
       ],
@@ -3324,11 +3576,17 @@
     },
     {
       "id": "N043",
-      "title": "确定采购时点与批次",
-      "stageId": "S7",
-      "sceneId": "C5",
+      "name": "确定采购时点与批次",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S7",
+        "sceneId": "C5"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "结合交付计划、钢价走势和资金安排确定采购节奏。",
-      "status": "normal",
       "tags": [
         "采购组织决策"
       ],
@@ -3399,11 +3657,17 @@
     },
     {
       "id": "N044",
-      "title": "确定采购价格与付款条件",
-      "stageId": "S7",
-      "sceneId": "C4",
+      "name": "确定采购价格与付款条件",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S7",
+        "sceneId": "C4"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确定采购成交价、结算方式、账期和附加费用。",
-      "status": "normal",
       "tags": [
         "采购组织决策"
       ],
@@ -3476,11 +3740,17 @@
     },
     {
       "id": "N045",
-      "title": "确定供应商直发交付方案",
-      "stageId": "S7",
-      "sceneId": "C6",
+      "name": "确定供应商直发交付方案",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S7",
+        "sceneId": "C6"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确定发货地、运输方式、到货窗口、现场接收和凭证链。",
-      "status": "normal",
       "tags": [
         "直发履约与异常"
       ],
@@ -3553,11 +3823,17 @@
     },
     {
       "id": "N046",
-      "title": "确定发运顺序与项目分配",
-      "stageId": "S7",
-      "sceneId": "C5",
+      "name": "确定发运顺序与项目分配",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S7",
+        "sceneId": "C5"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "在多批次、多项目或供应不足时分配可用货源。",
-      "status": "normal",
       "tags": [
         "直发履约与异常"
       ],
@@ -3628,11 +3904,17 @@
     },
     {
       "id": "N047",
-      "title": "处置供应商无法供货或货源不足",
-      "stageId": "S7",
-      "sceneId": "C8",
+      "name": "处置供应商无法供货或货源不足",
+      "type": "exception",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S7",
+        "sceneId": "C8"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "在供应商失约或市场缺货时重新组织货源。",
-      "status": "exception",
       "tags": [
         "直发履约与异常"
       ],
@@ -3704,11 +3986,17 @@
     },
     {
       "id": "N048",
-      "title": "处置钢价上涨与购销倒挂",
-      "stageId": "S7",
-      "sceneId": "C8",
+      "name": "处置钢价上涨与购销倒挂",
+      "type": "exception",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S7",
+        "sceneId": "C8"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "处理中标后采购价格上涨造成的利润收窄或亏损。",
-      "status": "exception",
       "tags": [
         "直发履约与异常"
       ],
@@ -3780,11 +4068,17 @@
     },
     {
       "id": "N049",
-      "title": "处置延期、质量不符或拒收",
-      "stageId": "S7",
-      "sceneId": "C8",
+      "name": "处置延期、质量不符或拒收",
+      "type": "exception",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S7",
+        "sceneId": "C8"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "处理交付延迟、材质或规格不符、现场拒收等异常。",
-      "status": "exception",
       "tags": [
         "直发履约与异常"
       ],
@@ -3857,11 +4151,17 @@
     },
     {
       "id": "N050",
-      "title": "决定是否接受客户需求变更",
-      "stageId": "S7",
-      "sceneId": "C6",
+      "name": "决定是否接受客户需求变更",
+      "type": "exception",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S7",
+        "sceneId": "C6"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "判断数量、规格、交期或地点变化是否可接受及如何调价。",
-      "status": "exception",
       "tags": [
         "直发履约与异常"
       ],
@@ -3933,11 +4233,17 @@
     },
     {
       "id": "N051",
-      "title": "确定计量、结算与开票依据",
-      "stageId": "S8",
-      "sceneId": "C6",
+      "name": "确定计量、结算与开票依据",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S8",
+        "sceneId": "C6"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确定以发货、签收、验收或对账结果作为结算依据。",
-      "status": "normal",
       "tags": [
         "结算回款决策"
       ],
@@ -4009,11 +4315,17 @@
     },
     {
       "id": "N052",
-      "title": "安排供应商付款时点",
-      "stageId": "S8",
-      "sceneId": "C7",
+      "name": "安排供应商付款时点",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S8",
+        "sceneId": "C7"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "在合同义务、客户回款和资金成本之间安排付款。",
-      "status": "normal",
       "tags": [
         "结算回款决策"
       ],
@@ -4085,11 +4397,17 @@
     },
     {
       "id": "N053",
-      "title": "安排客户回款与催收策略",
-      "stageId": "S8",
-      "sceneId": "C7",
+      "name": "安排客户回款与催收策略",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S8",
+        "sceneId": "C7"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "根据合同节点、客户组织和逾期风险确定回款动作。",
-      "status": "normal",
       "tags": [
         "结算回款决策"
       ],
@@ -4163,11 +4481,17 @@
     },
     {
       "id": "N054",
-      "title": "决定是否融资或资金调剂",
-      "stageId": "S8",
-      "sceneId": "C7",
+      "name": "决定是否融资或资金调剂",
+      "type": "normal",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S8",
+        "sceneId": "C7"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "在账期错配或回款延迟时决定融资和内部资金安排。",
-      "status": "normal",
       "tags": [
         "结算回款决策"
       ],
@@ -4238,11 +4562,17 @@
     },
     {
       "id": "N055",
-      "title": "处置客户逾期与信用恶化",
-      "stageId": "S8",
-      "sceneId": "C8",
+      "name": "处置客户逾期与信用恶化",
+      "type": "exception",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S8",
+        "sceneId": "C8"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "客户未按期付款或信用恶化时采取风险控制措施。",
-      "status": "exception",
       "tags": [
         "结算回款决策"
       ],
@@ -4315,11 +4645,17 @@
     },
     {
       "id": "N056",
-      "title": "确定索赔、扣款与赔偿处理",
-      "stageId": "S8",
-      "sceneId": "C8",
+      "name": "确定索赔、扣款与赔偿处理",
+      "type": "exception",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S8",
+        "sceneId": "C8"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "处理履约损失、客户扣款和供应商追偿之间的责任传导。",
-      "status": "exception",
       "tags": [
         "结算回款决策"
       ],
@@ -4391,11 +4727,17 @@
     },
     {
       "id": "N057",
-      "title": "判断项目是否完成并关闭",
-      "stageId": "S9",
-      "sceneId": "C6",
+      "name": "判断项目是否完成并关闭",
+      "type": "feedback",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S9",
+        "sceneId": "C6"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "确认交付、结算、回款、索赔和资料是否全部闭环。",
-      "status": "feedback",
       "tags": [
         "复盘与续约决策"
       ],
@@ -4467,11 +4809,17 @@
     },
     {
       "id": "N058",
-      "title": "评估项目实际利润与偏差",
-      "stageId": "S9",
-      "sceneId": "C4",
+      "name": "评估项目实际利润与偏差",
+      "type": "feedback",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S9",
+        "sceneId": "C4"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "比较投标预测与实际采购、履约、资金和异常成本。",
-      "status": "feedback",
       "tags": [
         "复盘与续约决策"
       ],
@@ -4544,11 +4892,17 @@
     },
     {
       "id": "N059",
-      "title": "评估并调整供应商组合",
-      "stageId": "S9",
-      "sceneId": "C5",
+      "name": "评估并调整供应商组合",
+      "type": "feedback",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S9",
+        "sceneId": "C5"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "根据价格、交期、质量和异常表现调整供应商分层。",
-      "status": "feedback",
       "tags": [
         "复盘与续约决策"
       ],
@@ -4620,11 +4974,17 @@
     },
     {
       "id": "N060",
-      "title": "调整客户信用与合作策略",
-      "stageId": "S9",
-      "sceneId": "C2",
+      "name": "调整客户信用与合作策略",
+      "type": "feedback",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S9",
+        "sceneId": "C2"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "根据利润、回款、履约协同和项目机会更新客户策略。",
-      "status": "feedback",
       "tags": [
         "复盘与续约决策"
       ],
@@ -4696,11 +5056,17 @@
     },
     {
       "id": "N061",
-      "title": "复盘投标结果与报价规则",
-      "stageId": "S9",
-      "sceneId": "C3",
+      "name": "复盘投标结果与报价规则",
+      "type": "feedback",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S9",
+        "sceneId": "C3"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "分析中标、失标和低毛利原因，更新参投和报价规则。",
-      "status": "feedback",
       "tags": [
         "复盘与续约决策"
       ],
@@ -4772,11 +5138,17 @@
     },
     {
       "id": "N062",
-      "title": "决定续约、再次入库与下一周期投入",
-      "stageId": "S9",
-      "sceneId": "C1",
+      "name": "决定续约、再次入库与下一周期投入",
+      "type": "feedback",
+      "status": "active",
+      "metadata": {},
+      "location": {
+        "stageId": "S9",
+        "sceneId": "C1"
+      },
+      "created_at": "2026-07-21T00:00:00.000Z",
+      "updated_at": "2026-07-21T00:00:00.000Z",
       "summary": "综合客户、项目、利润和风险结果决定下一周期经营动作。",
-      "status": "feedback",
       "tags": [
         "复盘与续约决策"
       ],
@@ -5367,11 +5739,11 @@
       "label": "进入下一周期"
     }
   ],
-  "schemaVersion": "4.0",
+  "schemaVersion": "4.1",
   "choices": [
     {
       "id": "CH-MIG-17f95286",
-      "setId": "nodeStatuses",
+      "setId": "nodeTypes",
       "value": "normal",
       "label": "正常决策",
       "order": 1,
@@ -5380,7 +5752,7 @@
     },
     {
       "id": "CH-MIG-24227d08",
-      "setId": "nodeStatuses",
+      "setId": "nodeTypes",
       "value": "periodic",
       "label": "周期决策",
       "order": 2,
@@ -5389,7 +5761,7 @@
     },
     {
       "id": "CH-MIG-e73e477a",
-      "setId": "nodeStatuses",
+      "setId": "nodeTypes",
       "value": "exception",
       "label": "异常决策",
       "order": 3,
@@ -5398,7 +5770,7 @@
     },
     {
       "id": "CH-MIG-f2daf7f6",
-      "setId": "nodeStatuses",
+      "setId": "nodeTypes",
       "value": "feedback",
       "label": "反馈决策",
       "order": 4,
@@ -6844,6 +7216,33 @@
       "order": 164,
       "active": true,
       "system": false
+    },
+    {
+      "id": "CH-MIG-7bfc411d",
+      "setId": "nodeLifecycleStatuses",
+      "value": "active",
+      "label": "生效",
+      "order": 165,
+      "active": true,
+      "system": true
+    },
+    {
+      "id": "CH-MIG-14ec3312",
+      "setId": "nodeLifecycleStatuses",
+      "value": "pending",
+      "label": "待审核",
+      "order": 166,
+      "active": true,
+      "system": true
+    },
+    {
+      "id": "CH-MIG-ec5a8baa",
+      "setId": "nodeLifecycleStatuses",
+      "value": "inactive",
+      "label": "已停用",
+      "order": 167,
+      "active": true,
+      "system": true
     }
   ],
   "layouts": {}

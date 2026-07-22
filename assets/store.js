@@ -69,19 +69,49 @@
     return obj;
   }
 
-  function normalizeNode(node, legacyTopicMap) {
+  var NODE_LIFECYCLE_STATUSES = ['active','pending','inactive'];
+  var DEFAULT_MIGRATION_TIMESTAMP = '1970-01-01T00:00:00.000Z';
+  function normalizeTimestamp(value, fallback) {
+    var parsed = value ? new Date(value) : null;
+    if (parsed && !Number.isNaN(parsed.getTime())) return parsed.toISOString();
+    return fallback || DEFAULT_MIGRATION_TIMESTAMP;
+  }
+
+  function normalizeNode(node, legacyTopicMap, fallbackTimestamp) {
     var source = clone(node || {});
     var tags = asArray(source.tags);
     if (source.topicId && legacyTopicMap && legacyTopicMap[source.topicId] && tags.indexOf(legacyTopicMap[source.topicId]) === -1) tags.push(legacyTopicMap[source.topicId]);
+    var legacyStatus = String(source.status || '');
+    var location = isPlainObject(source.location) ? Object.assign({}, source.location) : {};
+    if (!location.stageId && source.stageId) location.stageId = source.stageId;
+    if (!location.sceneId && source.sceneId) location.sceneId = source.sceneId;
+    var nodeType = String(source.type || (legacyStatus && NODE_LIFECYCLE_STATUSES.indexOf(legacyStatus) === -1 ? legacyStatus : 'normal'));
+    var lifecycleStatus = NODE_LIFECYCLE_STATUSES.indexOf(legacyStatus) !== -1 ? legacyStatus : 'active';
+    var createdAt = normalizeTimestamp(source.created_at || source.createdAt, fallbackTimestamp);
+    var updatedAt = normalizeTimestamp(source.updated_at || source.updatedAt, createdAt);
+    source.name = String(source.name || source.title || '');
+    source.type = nodeType;
+    source.status = lifecycleStatus;
+    source.location = location;
+    source.metadata = isPlainObject(source.metadata) ? source.metadata : {};
+    source.created_at = createdAt;
+    source.updated_at = updatedAt;
     delete source.topicId;
+    delete source.title;
+    delete source.stageId;
+    delete source.sceneId;
+    delete source.createdAt;
+    delete source.updatedAt;
     var normalized = Object.assign({
-      id:'', title:'', stageId:'', sceneId:'', summary:'', status:'normal', tags:[],
+      id:'', name:'', type:'normal', status:'active', metadata:{}, location:{ stageId:'', sceneId:'' }, created_at:createdAt, updated_at:updatedAt, summary:'', tags:[],
       granularityTags:['L1行业模板'], dataVersions:['最小可行版'],
       objective:'', trigger:'', inputs:[], options:[], rules:'', constraints:'', output:'', exceptions:'', next:[], l2Slots:[], capabilities:[],
       industry:'基建', category:'钢材', enterpriseMode:'销售型供应链企业（无库存、以销定采、供应商直发）',
       dataMechanism:{ requiredData:[], minimumDataset:[], producer:[], holder:[], acquisition:[], sensitivity:'待评估', providerBenefit:'', privacy:'', updateFrequency:'待确定', verification:'', fallback:'' },
       opportunityScore:{ decisionValue:0, willingness:0, availability:0, verifiability:0, aiPotential:0, notes:'' }
     }, source);
+    normalized.location = Object.assign({ stageId:'', sceneId:'' }, normalized.location || {});
+    normalized.metadata = isPlainObject(normalized.metadata) ? normalized.metadata : {};
     normalized.tags = tags;
     ['tags','granularityTags','dataVersions','inputs','options','next','l2Slots','capabilities'].forEach(function (key) { normalized[key] = asArray(normalized[key]); });
     normalized.dataMechanism = Object.assign({ requiredData:[], minimumDataset:[], producer:[], holder:[], acquisition:[], sensitivity:'待评估', providerBenefit:'', privacy:'', updateFrequency:'待确定', verification:'', fallback:'' }, normalized.dataMechanism || {});
@@ -144,10 +174,16 @@
     if (!data.meta.projectId) data.meta.projectId = deterministicProjectId(data.meta);
     data.stages = asArray(data.stages).map(function (item) { return Object.assign({}, item); });
     data.scenes = asArray(data.scenes).map(function (item) { return Object.assign({}, item); });
-    data.nodes = asArray(data.nodes).map(function (node) { return normalizeNode(node, legacyTopicMap); });
+    var migrationTimestamp = normalizeTimestamp(data.meta.updated, DEFAULT_MIGRATION_TIMESTAMP);
+    data.nodes = asArray(data.nodes).map(function (node) { return normalizeNode(node, legacyTopicMap, migrationTimestamp); });
     data.relations = asArray(data.relations).map(function (relation, index) { return Object.assign({ id:'R' + String(index + 1).padStart(3,'0'), from:'', to:'', type:'normal', label:'' }, relation || {}); });
     var relationSeen = {};
     data.relations.forEach(function (relation, index) { if (!relation.id || relationSeen[relation.id]) relation.id = 'R' + String(index + 1).padStart(3,'0') + '-' + randomSuffix(); relationSeen[relation.id] = true; });
+    data.choices = asArray(data.choices).map(function (choice) {
+      var migrated = Object.assign({}, choice);
+      if (migrated.setId === 'nodeStatuses') migrated.setId = 'nodeTypes';
+      return migrated;
+    });
     data.choices = ensureChoiceCatalog(data, migrateNodeValues);
     data.meta.counters = Object.assign({ node:maxNumericId(data.nodes,'N') + 1, relation:maxNumericId(data.relations,'R') + 1, choice:maxNumericId(data.choices,'CH') + 1 }, data.meta.counters || {});
     data.meta.counters.node = Math.max(Number(data.meta.counters.node) || 1, maxNumericId(data.nodes,'N') + 1);
@@ -191,9 +227,13 @@
     data.nodes.forEach(function (node) {
       if (!node.id || nodeIds.has(node.id)) throw new Error('节点ID缺失或重复：' + node.id);
       nodeIds.add(node.id);
-      if (!String(node.title || '').trim()) throw new Error('节点“' + node.id + '”缺少名称。');
-      if (!stageIds.has(node.stageId)) throw new Error('节点“' + node.id + '”引用了不存在的时间阶段。');
-      if (!sceneIds.has(node.sceneId)) throw new Error('节点“' + node.id + '”引用了不存在的决策场景。');
+      if (!String(node.name || '').trim()) throw new Error('节点“' + node.id + '”缺少名称。');
+      if (!isPlainObject(node.location)) throw new Error('节点“' + node.id + '”的 location 必须是对象。');
+      if (!stageIds.has(node.location.stageId)) throw new Error('节点“' + node.id + '”引用了不存在的时间阶段。');
+      if (!sceneIds.has(node.location.sceneId)) throw new Error('节点“' + node.id + '”引用了不存在的决策场景。');
+      if (!isPlainObject(node.metadata)) throw new Error('节点“' + node.id + '”的 metadata 必须是对象。');
+      if (!node.created_at || Number.isNaN(new Date(node.created_at).getTime())) throw new Error('节点“' + node.id + '”的 created_at 无效。');
+      if (!node.updated_at || Number.isNaN(new Date(node.updated_at).getTime())) throw new Error('节点“' + node.id + '”的 updated_at 无效。');
       schema.nodeFields.forEach(function (field) {
         var value = getPath(node, field.path);
         if (field.required && (value == null || value === '' || (Array.isArray(value) && !value.length))) throw new Error('节点“' + node.id + '”缺少必填字段“' + field.label + '”。');
@@ -246,8 +286,9 @@
   function createNode(project, payload) {
     var data = normalizeProject(project);
     var id = payload && payload.id ? payload.id : nextNodeId(data);
-    var node = normalizeNode(Object.assign({}, payload || {}, { id:id }), {});
-    if (!node.title.trim()) throw new Error('节点名称不能为空。');
+    var now = new Date().toISOString();
+    var node = normalizeNode(Object.assign({}, payload || {}, { id:id, created_at:now, updated_at:now }), {}, now);
+    if (!node.name.trim()) throw new Error('节点名称不能为空。');
     data.nodes.push(node); data.meta.counters.node = Math.max(data.meta.counters.node, counterFromId(id, data.meta.counters.node + 1));
     validateProject(data); return data;
   }
@@ -255,7 +296,8 @@
     var data = normalizeProject(project);
     var index = data.nodes.findIndex(function (node) { return node.id === nodeId; });
     if (index === -1) throw new Error('未找到节点：' + nodeId);
-    data.nodes[index] = normalizeNode(Object.assign({}, data.nodes[index], changes || {}, { id:nodeId }), {});
+    var createdAt = data.nodes[index].created_at;
+    data.nodes[index] = normalizeNode(Object.assign({}, data.nodes[index], changes || {}, { id:nodeId, created_at:createdAt, updated_at:new Date().toISOString() }), {}, createdAt);
     validateProject(data); return data;
   }
   function deleteNode(project, nodeId) {

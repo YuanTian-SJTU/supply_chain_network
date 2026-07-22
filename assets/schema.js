@@ -12,7 +12,8 @@
   ];
 
   var choiceSets = [
-    { id: 'nodeStatuses', name: '节点状态', description: '标识决策节点在业务中的状态类型。', multiple: false, editable: true },
+    { id: 'nodeTypes', name: '节点类型', description: '标识决策节点在业务网络中的语义类型。', multiple: false, editable: true },
+    { id: 'nodeLifecycleStatuses', name: '节点生命周期状态', description: '标识节点当前是否生效、待审核或已停用。', multiple: false, editable: true },
     { id: 'nodeTags', name: '节点标签', description: '用于搜索与灵活聚合，不构成固定业务层级。', multiple: true, editable: true },
     { id: 'granularities', name: '颗粒度', description: '标识节点属于通用、行业、企业配置或专属扩展层。', multiple: true, editable: true },
     { id: 'dataVersions', name: '数据版本', description: '标识节点可在何种数据条件下运行。', multiple: true, editable: true },
@@ -29,7 +30,8 @@
   ];
 
   var defaultChoices = [
-    ['nodeStatuses','normal','正常决策'],['nodeStatuses','periodic','周期决策'],['nodeStatuses','exception','异常决策'],['nodeStatuses','feedback','反馈决策'],
+    ['nodeTypes','normal','正常决策'],['nodeTypes','periodic','周期决策'],['nodeTypes','exception','异常决策'],['nodeTypes','feedback','反馈决策'],
+    ['nodeLifecycleStatuses','active','生效'],['nodeLifecycleStatuses','pending','待审核'],['nodeLifecycleStatuses','inactive','已停用'],
     ['nodeTags','年度经营边界','年度经营边界'],['nodeTags','客户年度准入','客户年度准入'],['nodeTags','项目机会筛选','项目机会筛选'],['nodeTags','项目参投决策','项目参投决策'],['nodeTags','投标定价决策','投标定价决策'],['nodeTags','中标与合同决策','中标与合同决策'],['nodeTags','采购组织决策','采购组织决策'],['nodeTags','直发履约与异常','直发履约与异常'],['nodeTags','结算回款决策','结算回款决策'],['nodeTags','复盘与续约决策','复盘与续约决策'],
     ['granularities','L0通用模式','L0通用模式'],['granularities','L1行业模板','L1行业模板'],['granularities','L2参数槽位','L2参数槽位'],['granularities','L3专属扩展','L3专属扩展'],
     ['dataVersions','最小可行版','最小可行版'],['dataVersions','完整数据版','完整数据版'],
@@ -55,10 +57,12 @@
   ];
 
   var nodeFields = [
-    { id:'title', path:'title', section:'location', label:'节点名称', type:'text', required:true, definition:'用决策动词描述企业在该时点必须作出的选择。', rule:'使用“判断、选择、确定、调整、接受、拒绝、退出”等动词，避免只写业务动作。', example:'确定最终投标报价' },
-    { id:'stageId', path:'stageId', section:'location', label:'时间阶段', type:'entitySelect', source:'stages', required:true, definition:'节点发生在端到端业务时间线中的主要阶段。', rule:'选择决策被正式触发和完成的主要阶段；跨阶段影响通过连边表达。', example:'投标准备与报价' },
-    { id:'sceneId', path:'sceneId', section:'location', label:'决策场景', type:'entitySelect', source:'scenes', required:true, definition:'节点所属的经营问题类别，也是总网纵坐标。', rule:'按决策本身要优化的对象选择，不按企业部门归属选择。', example:'定价与利润' },
-    { id:'status', path:'status', section:'location', label:'节点状态', type:'choiceSelect', setId:'nodeStatuses', required:true, definition:'区分正常、周期、异常和反馈类决策。', rule:'正常路径选正常；按固定周期重复选周期；异常事件触发选异常；用于更新前序规则选反馈。', example:'正常决策' },
+    { id:'name', path:'name', section:'location', label:'节点名称', type:'text', required:true, definition:'用决策动词描述企业在该时点必须作出的选择。', rule:'使用“判断、选择、确定、调整、接受、拒绝、退出”等动词，避免只写业务动作。', example:'确定最终投标报价' },
+    { id:'stageId', path:'location.stageId', section:'location', label:'时间阶段', type:'entitySelect', source:'stages', required:true, definition:'节点发生在端到端业务时间线中的主要阶段。', rule:'选择决策被正式触发和完成的主要阶段；跨阶段影响通过连边表达。', example:'投标准备与报价' },
+    { id:'sceneId', path:'location.sceneId', section:'location', label:'决策场景', type:'entitySelect', source:'scenes', required:true, definition:'节点所属的经营问题类别，也是总网纵坐标。', rule:'按决策本身要优化的对象选择，不按企业部门归属选择。', example:'定价与利润' },
+    { id:'type', path:'type', section:'location', label:'节点类型', type:'choiceSelect', setId:'nodeTypes', required:true, definition:'区分正常、周期、异常和反馈类决策。', rule:'正常路径选正常；按固定周期重复选周期；异常事件触发选异常；用于更新前序规则选反馈。', example:'正常决策' },
+    { id:'status', path:'status', section:'location', label:'生命周期状态', type:'choiceSelect', setId:'nodeLifecycleStatuses', required:true, definition:'标识节点当前是生效、待审核还是已停用。', rule:'新建节点默认生效；尚未完成审核时选待审核；不再使用但需保留历史时选已停用。', example:'生效' },
+    { id:'metadata', path:'metadata', section:'location', label:'扩展元数据', type:'json', required:false, definition:'保存不适合成为固定字段的结构化扩展信息，必须是 JSON 对象。', rule:'优先使用已定义字段；只将实验性、外部系统或特殊业务属性放入 metadata。', example:'{"source":"erp"}' },
     { id:'summary', path:'summary', section:'location', label:'摘要', type:'textarea', required:false, definition:'一句话说明该节点解决的核心问题。', rule:'控制在80字以内，避免重复节点名称。', example:'综合成本、竞争和风险形成最终投标价格。' },
     { id:'tags', path:'tags', section:'location', label:'节点标签', type:'choiceMulti', setId:'nodeTags', required:false, definition:'用于搜索和灵活聚合的辅助标签，不形成固定三级层级。', rule:'只在确有检索或聚合价值时选择；选项管理员可新增标签。', example:'投标定价决策' },
     { id:'granularityTags', path:'granularityTags', section:'location', label:'颗粒度', type:'choiceMulti', setId:'granularities', required:true, definition:'节点内容在通用核心、行业模板、企业配置或专属扩展中的归属。', rule:'至少选择一个；通用模式选L0，基建钢材模板选L1，企业参数槽位选L2，无法配置的特殊扩展选L3。', example:'L1行业模板' },
@@ -118,7 +122,7 @@
   ];
 
   return {
-    appVersion: '4.0.0', schemaVersion: '4.0', roles: roles,
+    appVersion: '4.1.0', schemaVersion: '4.1', roles: roles,
     choiceSets: choiceSets, defaultChoices: defaultChoices,
     sections: sections, nodeFields: nodeFields, relationFields: relationFields,
     axisFields: axisFields, scoreOptions: scoreOptions
